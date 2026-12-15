@@ -2062,6 +2062,74 @@
         background: var(--chip);
       }
 
+      /* Projects: compact 2 x 2 tiles; full details live in the bottom sheet. */
+      #projects .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      #projects .card { border-radius: 16px; }
+
+      #projects .project-media { aspect-ratio: 4 / 3; }
+
+      #projects .project-media img { object-position: 0 0; }
+
+      #projects .phone { width: 30%; border-radius: 10px; padding-top: 14%; }
+
+      #projects .phone span { height: 4px; }
+
+      #projects .phone span:nth-child(2),
+      #projects .phone span:nth-child(5) { height: 16px; border-radius: 4px; }
+
+      #projects .project-body { padding: 10px 11px 11px; }
+
+      #projects .project-meta { margin-bottom: 3px; }
+
+      #projects .project-scope,
+      #projects .tag-row,
+      #projects .project-card-actions { display: none; }
+
+      #projects .project-num { font-size: 0.66rem; }
+
+      #projects .project-title {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        font-size: 0.92rem;
+        line-height: 1.3;
+        letter-spacing: -0.01em;
+      }
+
+      #projects .project-title-button {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+      }
+
+      #projects .card-summary {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        margin-top: 5px;
+        color: var(--muted);
+        font-size: 0.76rem;
+        line-height: 1.45;
+      }
+
+      #projects .card-foot { padding-top: 10px; }
+
+      #projects .expand-toggle {
+        width: 100%;
+        height: 32px;
+        padding: 0 10px;
+        font-size: 0.76rem;
+      }
+
+      #projects .expand-toggle svg { width: 12px; height: 12px; }
+
       /* Skills: grouped heading over a horizontal chip scroller */
       .skills-table {
         grid-template-columns: minmax(0, 1fr);
