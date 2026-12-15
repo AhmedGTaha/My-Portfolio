@@ -1,0 +1,8 @@
+# Private CV sources
+Source/
+
+# Mobile design reference (not part of the site)
+mobile so/
+
+# macOS
+.DS_Store
