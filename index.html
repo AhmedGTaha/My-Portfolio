@@ -1754,6 +1754,7 @@
        Glass is used only on navigation and controls, never behind body text.
        Everything here is hidden or inactive above 768px.
        ===================================================================== */
+    .m-navbar,
     .dock,
     .m-scrim,
     .m-sheet,
@@ -2725,7 +2726,232 @@
 
       .gallery-footer { padding: 6px 16px 18px; }
 
+      /* ---------- iOS 26 layer: structure and motion only (same fonts and colours) ---------- */
+
+      /* Collapsing navigation bar: hidden over the hero, glass once you scroll into a section. */
+      .m-navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 80;
+        display: grid;
+        place-items: center;
+        height: calc(env(safe-area-inset-top) + 50px);
+        padding: env(safe-area-inset-top) 64px 0;
+        pointer-events: none;
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity 0.25s ease, transform 0.35s var(--sheet-ease);
+      }
+
+      .m-navbar::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: var(--glass);
+        -webkit-backdrop-filter: blur(18px) saturate(185%);
+        backdrop-filter: blur(18px) saturate(185%);
+        -webkit-mask-image: linear-gradient(#000 62%, transparent);
+        mask-image: linear-gradient(#000 62%, transparent);
+      }
+
+      .m-navbar.on {
+        opacity: 1;
+        transform: none;
+      }
+
+      .m-navbar span {
+        max-width: 100%;
+        overflow: hidden;
+        color: var(--ink);
+        font-size: 1.0625rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      body.modal-open .m-navbar { opacity: 0; }
+
+      /* Large titles: the short section name leads, the long headline becomes its subtitle. */
+      .section-head-row { gap: 0; }
+
+      .section-index { display: none; }
+
+      .section-label,
+      html[lang="ar"] .section-label {
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 2.125rem;
+        font-weight: 700;
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        text-transform: none;
+      }
+
+      html[lang="ar"] .section-label { font-family: var(--font-arabic); letter-spacing: 0; line-height: 1.4; }
+
+      .section-title,
+      .section-stack .section-title {
+        color: var(--muted);
+        font-size: 1.0625rem;
+        font-weight: 400;
+        line-height: 1.4;
+        letter-spacing: -0.01em;
+      }
+
+      .section-head,
+      .section-stack .section-head { margin-bottom: 14px; }
+
+      .section-stack .section-head > div { gap: 2px; }
+
+      .section { padding-top: 36px; }
+
+      .contact .section-head-row { margin-bottom: 4px; }
+
+      .contact-title {
+        margin-top: 0;
+        color: var(--muted);
+        font-size: 1.0625rem;
+        font-weight: 400;
+        line-height: 1.4;
+        letter-spacing: -0.01em;
+      }
+
+      html[lang="ar"] .contact-title { line-height: 1.6; }
+
+      .contact-desc { margin-top: 8px; }
+
+      /* Inset grouped surfaces with concentric corners and no outlines. */
+      .card,
+      .edu,
+      .cert-list,
+      .lang-list,
+      .contact-links {
+        border: 0;
+        border-radius: 26px;
+      }
+
+      #projects .card { border-radius: 22px; }
+
+      .card { box-shadow: none; }
+
+      .project-media { border-bottom: 0; }
+
+      .product-link-card,
+      .product-gallery-trigger { border-radius: 16px; }
+
+      .product-link-card { border: 0; background: var(--chip); }
+
+      /* Hairline separators inset from the leading edge, like UITableView. */
+      .cert-row,
+      .cert-row:first-child,
+      .lang,
+      .lang + .lang,
+      .contact-btn {
+        position: relative;
+        border-top: 0;
+      }
+
+      .cert-row + .cert-row::before,
+      .lang + .lang::before,
+      .contact-btn + .contact-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        inset-inline: 16px 0;
+        height: 1px;
+        background: var(--line);
+        transform: scaleY(0.5);
+        transform-origin: top;
+      }
+
+      .lang-list { border-bottom: 0; }
+
+      /* Disclosure chevrons instead of arrows on tappable rows. */
+      .cert-view svg,
+      .lang-view svg { display: none; }
+
+      .cert-view::after,
+      .lang-view::after {
+        content: "";
+        display: block;
+        width: 7px;
+        height: 7px;
+        margin-inline-start: 4px;
+        border: 2px solid var(--line-strong);
+        border-left: 0;
+        border-bottom: 0;
+        transform: rotate(45deg);
+      }
+
+      html[dir="rtl"] .cert-view::after,
+      html[dir="rtl"] .lang-view::after { transform: rotate(-135deg); }
+
+      /* Capsule buttons: tinted fills, not outlines. */
+      .expand-toggle {
+        color: var(--ink);
+        background: var(--chip);
+      }
+
+      .hero-btns .btn { border-radius: 999px; }
+
+      .sheet-btn { border-radius: 999px; }
+
+      /* Glass with a light specular rim on the floating controls. */
+      .glass {
+        box-shadow:
+          inset 0 1px 0 var(--glass-rim),
+          inset 0 0 0 0.5px var(--glass-rim),
+          var(--glass-shadow);
+      }
+
+      .m-sheet { border-radius: 34px; }
+
+      /* Press feedback: things you can tap sink slightly, like UIKit highlights. */
+      .card,
+      .cert-row,
+      .lang-button,
+      .contact-btn,
+      .opt,
+      .btn,
+      .expand-toggle,
+      .project-action,
+      .product-link-card,
+      .product-gallery-trigger,
+      .sheet-btn {
+        transition: transform 0.25s var(--spring), background-color 0.2s ease, opacity 0.2s ease;
+      }
+
+      .card:active,
+      .product-link-card:active { transform: scale(0.97); }
+
+      .btn:active,
+      .expand-toggle:active,
+      .project-action:active,
+      .product-gallery-trigger:active,
+      .sheet-btn:active { transform: scale(0.95); }
+
+      .cert-row:active,
+      .lang-button:active,
+      .contact-btn:active,
+      .opt:active { background: var(--chip); }
+
+      .tab:active svg { transform: scale(0.9); }
+
+      .tab svg { transition: transform 0.2s var(--spring); }
+
       @media (prefers-reduced-transparency: reduce) {
+        .m-navbar::before {
+          background: var(--glass-solid);
+          -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+          -webkit-mask-image: none;
+          mask-image: none;
+        }
+
         .glass {
           background: var(--glass-solid);
           -webkit-backdrop-filter: none;
@@ -2741,7 +2967,11 @@
         .plus i,
         .m-sheet,
         .m-scrim,
-        .gallery-modal {
+        .m-navbar,
+        .gallery-modal,
+        .card,
+        .btn,
+        .expand-toggle {
           transition: none !important;
         }
       }
@@ -3289,6 +3519,8 @@
       <span data-i18n="footer.summary">Riffa, Bahrain | Software Engineer &amp; Full-Stack Developer</span>
     </div>
   </footer>
+
+  <div class="m-navbar" id="mNavbar" aria-hidden="true"><span id="mNavTitle"></span></div>
 
   <div class="dock" id="dock">
     <nav class="tabs glass" aria-label="Sections" data-i18n-aria-label="dock.label">
@@ -4313,6 +4545,25 @@
       plusButton.addEventListener('click', () => openSheet('quick', plusButton));
       sheetClose.addEventListener('click', () => closeSheet());
       sheetScrim.addEventListener('click', () => closeSheet());
+
+      // iOS-style collapsing title bar: shows the section you are reading once its large title scrolls away.
+      const navBar = document.getElementById('mNavbar');
+      const navTitle = document.getElementById('mNavTitle');
+      const titledSections = Array.from(document.querySelectorAll('main section[id]')).filter(section => section.querySelector('.section-label'));
+      let navFrame = 0;
+      const updateNavBar = () => {
+        navFrame = 0;
+        if (!mobileQuery.matches) return;
+        let current = null;
+        for (const section of titledSections) {
+          const label = section.querySelector('.section-label');
+          if (label.getBoundingClientRect().bottom < 8 && section.getBoundingClientRect().bottom > 60) current = label;
+        }
+        navBar.classList.toggle('on', Boolean(current));
+        if (current && navTitle.textContent !== current.textContent) navTitle.textContent = current.textContent;
+      };
+      window.addEventListener('scroll', () => { if (!navFrame) navFrame = requestAnimationFrame(updateNavBar); }, { passive: true });
+      new MutationObserver(updateNavBar).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
       // Expandable experience and project cards: inline on wider screens, bottom sheet on phones.
       const setCardOpen = (card, open) => {
