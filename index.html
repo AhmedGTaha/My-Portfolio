@@ -764,14 +764,18 @@
     /* Experience */
     .job { padding: clamp(22px, 2.4vw, 30px); }
 
-    .job-top {
+    .job-head {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+      margin-top: 14px;
     }
 
-    .job-top + .job-role { margin-top: 16px; }
+    .job-head-text { min-width: 0; }
+
+    .job > .job-date { display: block; }
+
+    .job-head .job-role { margin-top: 0; }
 
     .job-date {
       color: var(--muted);
@@ -1115,8 +1119,9 @@
 
     /* ---------- Organisation and language marks ---------- */
     .org-icon {
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex: none;
       width: 44px;
       height: 44px;
@@ -1129,10 +1134,14 @@
 
     .org-icon img,
     .org-icon svg {
-      width: 100%;
-      height: 100%;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
       object-fit: contain;
     }
+
+    .org-icon svg { width: 100%; height: 100%; }
 
     .org-icon-lg {
       width: 56px;
@@ -2213,20 +2222,26 @@
         border-radius: 22px;
       }
 
-      #experience .job-top {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
+      #experience .job-head {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: 0 8px;
+        margin-top: 8px;
       }
+
+      #experience .job-head-text { display: contents; }
+
+      #experience .job-head .job-company { grid-column: 1 / -1; margin-top: 6px; }
 
       #experience .job-logo {
-        width: 34px;
-        height: 34px;
-        padding: 5px;
-        border-radius: 9px;
+        width: 28px;
+        height: 28px;
+        padding: 4px;
+        border-radius: 8px;
       }
 
-      #experience .job-top + .job-role { margin-top: 6px; }
+      #experience .job-head .job-role { margin-top: 0; }
 
       #experience .job-date {
         font-size: 0.64rem;
@@ -3275,12 +3290,14 @@
 
         <div class="cards-grid">
           <article class="job card reveal" data-expandable>
-            <div class="job-top">
+            <span class="job-date" data-i18n="experience.paralympic.date">Sep 2026 - Oct 2026</span>
+            <div class="job-head">
               <span class="org-icon job-logo"><img src="images/logos/bahrain-paralympic.png" width="73" height="160" alt="" loading="lazy"></span>
-              <span class="job-date" data-i18n="experience.paralympic.date">Sep 2026 - Oct 2026</span>
+              <div class="job-head-text">
+                <h3 class="job-role" data-i18n="experience.paralympic.role">Software Engineer Intern</h3>
+                <p class="job-company" data-i18n="experience.paralympic.company">Bahrain Paralympic Committee · Bahrain</p>
+              </div>
             </div>
-            <h3 class="job-role" data-i18n="experience.paralympic.role">Software Engineer Intern</h3>
-            <p class="job-company" data-i18n="experience.paralympic.company">Bahrain Paralympic Committee · Bahrain</p>
             <p class="card-summary" data-i18n="experience.paralympic.summary">Improved ILUMIS, the committee's event-operations SaaS: a UI/UX redesign, draft autosave now in production, and access fixes.</p>
             <div class="tag-row"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">MySQL</span><span class="tag">UI/UX</span><span class="tag">SaaS</span></div>
             <div class="expand" id="details-paralympic" inert>
@@ -3311,12 +3328,14 @@
           </article>
 
           <article class="job card reveal" data-expandable>
-            <div class="job-top">
+            <span class="job-date" data-i18n="experience.date">Jul 2026 - Aug 2026</span>
+            <div class="job-head">
               <span class="org-icon job-logo"><img src="images/logos/script-solutions.png" width="110" height="150" alt="" loading="lazy"></span>
-              <span class="job-date" data-i18n="experience.date">Jul 2026 - Aug 2026</span>
+              <div class="job-head-text">
+                <h3 class="job-role" data-i18n="experience.role">Software Developer Intern</h3>
+                <p class="job-company" data-i18n="experience.company">Script IT Solutions · Bahrain</p>
+              </div>
             </div>
-            <h3 class="job-role" data-i18n="experience.role">Software Developer Intern</h3>
-            <p class="job-company" data-i18n="experience.company">Script IT Solutions · Bahrain</p>
             <p class="card-summary" data-i18n="experience.summary">Designed and shipped Flawless Interviews, an AI recruitment SaaS the company bought and adopted, and prototyped Canvas, an AI website builder.</p>
             <div class="tag-row"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">PostgreSQL</span><span class="tag">Drizzle ORM</span><span class="tag">Tailwind CSS</span><span class="tag">Gemini AI</span><span class="tag">Resend</span><span class="tag">Vitest</span><span class="tag">Playwright</span><span class="tag">Vercel</span><span class="tag">Neon</span></div>
             <div class="expand" id="details-script" inert>
