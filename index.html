@@ -26,8 +26,8 @@
   </script>
   <title>Ahmed Taha Ghodhbani | Software Engineer &amp; Full-Stack Developer</title>
   <link rel="canonical" href="https://ahmedgtaha.github.io/My-Portfolio/">
-  <link rel="icon" type="image/png" sizes="32x32" href="images/branding/favicon-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="images/branding/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/branding/favicon-32.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/branding/apple-touch-icon.png?v=3">
   <link rel="manifest" href="site.webmanifest">
 
   <meta property="og:type" content="website">
@@ -764,6 +764,15 @@
     /* Experience */
     .job { padding: clamp(22px, 2.4vw, 30px); }
 
+    .job-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .job-top + .job-role { margin-top: 16px; }
+
     .job-date {
       color: var(--muted);
       font-family: var(--font-mono);
@@ -1104,6 +1113,88 @@
       font-size: 0.84rem;
     }
 
+    /* ---------- Organisation and language marks ---------- */
+    .org-icon {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 44px;
+      height: 44px;
+      padding: 7px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .org-icon img,
+    .org-icon svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .org-icon-lg {
+      width: 56px;
+      height: 56px;
+      padding: 6px;
+      border-radius: 14px;
+    }
+
+    .cert-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .cert-text { display: block; min-width: 0; }
+
+    .edu-id {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .lang-glyph {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      margin-bottom: 14px;
+      color: var(--ink);
+      background: var(--surface-2);
+      border-radius: 11px;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .lang-glyph-ar {
+      font-family: var(--font-arabic);
+      font-size: 1.15rem;
+      line-height: 1;
+      padding-bottom: 3px;
+    }
+
+    .lang-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ielts-mark {
+      flex: none;
+      width: 46px;
+      height: 13px;
+      object-fit: contain;
+      opacity: 0.85;
+    }
+
+    [data-theme="dark"] .ielts-mark { filter: invert(1); }
+
     /* ---------- Education ---------- */
     .edu-head {
       display: flex;
@@ -1296,6 +1387,8 @@
 
     .lang-name,
     .lang-button .lang-level { display: block; }
+
+    .lang-button .lang-level-short { display: none; }
 
     .lang-view { margin-top: 10px; }
 
@@ -2142,6 +2235,21 @@
         border-radius: 22px;
       }
 
+      #experience .job-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      #experience .job-logo {
+        width: 34px;
+        height: 34px;
+        padding: 5px;
+        border-radius: 9px;
+      }
+
+      #experience .job-top + .job-role { margin-top: 6px; }
+
       #experience .job-date {
         font-size: 0.64rem;
         letter-spacing: 0;
@@ -2311,7 +2419,46 @@
       .lang h3,
       .lang-name { font-size: 0.98rem; }
 
-      .lang-button.lang { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; }
+      .lang-button.lang { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 12px; }
+
+      .lang h3 { flex: 1; min-width: 0; }
+
+      .lang-glyph {
+        width: 30px;
+        height: 30px;
+        margin: 0;
+        border-radius: 8px;
+        font-size: 0.78rem;
+      }
+
+      .lang-glyph-ar { font-size: 0.95rem; padding-bottom: 2px; }
+
+      .ielts-mark { width: 38px; height: 11px; }
+
+      .lang-button .lang-level-full { display: none; }
+
+      .lang-button .lang-level-short { display: block; }
+
+      .org-icon {
+        width: 38px;
+        height: 38px;
+        padding: 6px;
+        border-radius: 10px;
+      }
+
+      .org-icon-lg {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+      }
+
+      .cert-main { gap: 12px; }
+
+      .edu-id { gap: 12px; }
+
+      .lang-list .lang + .lang::before { inset-inline-start: 58px; }
+
+      .cert-row + .cert-row::before { inset-inline-start: 66px; }
 
       .lang-view { margin: 0; gap: 0; font-size: 0; }
 
@@ -3035,6 +3182,12 @@
         }
       }
     }
+
+    /* Language switch: the old text blurs out, the new text settles in. */
+    @keyframes lang-out { to { opacity: 0; filter: blur(4px); } }
+    @keyframes lang-in { from { opacity: 0; filter: blur(4px); transform: translateY(6px); } }
+    html.lang-transition::view-transition-old(root) { animation: lang-out 0.16s ease-in both; }
+    html.lang-transition::view-transition-new(root) { animation: lang-in 0.34s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
   </style>
 </head>
 <body>
@@ -3156,7 +3309,10 @@
 
         <div class="cards-grid">
           <article class="job card reveal" data-expandable>
-            <span class="job-date" data-i18n="experience.paralympic.date">Sep 2026 - Oct 2026</span>
+            <div class="job-top">
+              <span class="org-icon job-logo"><img src="images/logos/bahrain-paralympic.png" width="73" height="160" alt="" loading="lazy"></span>
+              <span class="job-date" data-i18n="experience.paralympic.date">Sep 2026 - Oct 2026</span>
+            </div>
             <h3 class="job-role" data-i18n="experience.paralympic.role">Software Engineer Intern</h3>
             <p class="job-company" data-i18n="experience.paralympic.company">Bahrain Paralympic Committee · Bahrain</p>
             <p class="card-summary" data-i18n="experience.paralympic.summary">Improved ILUMIS, the committee's event-operations SaaS: a UI/UX redesign, draft autosave now in production, and access fixes.</p>
@@ -3189,7 +3345,10 @@
           </article>
 
           <article class="job card reveal" data-expandable>
-            <span class="job-date" data-i18n="experience.date">Jul 2026 - Aug 2026</span>
+            <div class="job-top">
+              <span class="org-icon job-logo"><img src="images/logos/script-solutions.png" width="110" height="150" alt="" loading="lazy"></span>
+              <span class="job-date" data-i18n="experience.date">Jul 2026 - Aug 2026</span>
+            </div>
             <h3 class="job-role" data-i18n="experience.role">Software Developer Intern</h3>
             <p class="job-company" data-i18n="experience.company">Script IT Solutions · Bahrain</p>
             <p class="card-summary" data-i18n="experience.summary">Designed and shipped Flawless Interviews, an AI recruitment SaaS the company bought and adopted, and prototyped Canvas, an AI website builder.</p>
@@ -3468,7 +3627,9 @@
 
         <article class="edu reveal">
           <div class="edu-head">
-            <div>
+            <div class="edu-id">
+              <span class="org-icon org-icon-lg"><img src="images/logos/uob.png" width="92" height="100" alt="" loading="lazy"></span>
+              <div>
               <h3 class="edu-degree">
                 <button class="education-title-button" type="button" data-gallery="uobDegree" data-i18n-text="education.degree" aria-label="View University of Bahrain degree" data-i18n-aria-label="education.degreeLabel" aria-haspopup="dialog" aria-controls="projectGalleryModal">
                   B.Sc. Software Engineering
@@ -3476,6 +3637,7 @@
                 </button>
               </h3>
               <p class="edu-inst">University of Bahrain</p>
+              </div>
             </div>
             <span class="job-date" data-i18n="education.date">September 2026</span>
           </div>
@@ -3497,28 +3659,37 @@
 
         <div class="cert-list">
           <button class="cert-row reveal" type="button" data-gallery="nvidiaCertificate" aria-label="View NVIDIA Fundamentals of Accelerated Computing with Modern CUDA C++ certificate" data-i18n-aria-label="certifications.nvidiaLabel" aria-haspopup="dialog" aria-controls="projectGalleryModal">
-            <span>
+            <span class="cert-main">
+              <span class="org-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#76B900" d="M8.948 8.798v-1.43a6.7 6.7 0 0 1 .424-.018c3.922-.124 6.493 3.374 6.493 3.374s-2.774 3.851-5.75 3.851c-.398 0-.787-.062-1.158-.185v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4-1.952a6.016 6.016 0 0 0-.796.035m0-4.735v2.138l.424-.027c5.45-.185 9.01 4.47 9.01 4.47s-4.08 4.964-8.33 4.964c-.37 0-.733-.035-1.095-.097v1.325c.3.035.61.062.91.062 3.957 0 6.82-2.023 9.593-4.408.459.371 2.34 1.263 2.73 1.652-2.633 2.208-8.772 3.984-12.253 3.984-.335 0-.653-.018-.971-.053v1.864H24V4.063zm0 10.326v1.131c-3.657-.654-4.673-4.46-4.673-4.46s1.758-1.944 4.673-2.262v1.237H8.94c-1.528-.186-2.73 1.245-2.73 1.245s.68 2.412 2.739 3.11M2.456 10.9s2.164-3.197 6.5-3.533V6.201C4.153 6.59 0 10.653 0 10.653s2.35 6.802 8.948 7.42v-1.237c-4.84-.6-6.492-5.936-6.492-5.936z"/></svg></span>
+              <span class="cert-text">
               <span class="cert-issuer">NVIDIA</span>
               <span class="cert-title" role="heading" aria-level="3">Fundamentals of Accelerated Computing with Modern CUDA C++</span>
               <span class="cert-sub"><span data-i18n="certifications.nvidiaDate">Issued December 17, 2025</span><span class="cert-id">ID AdUiwW1VRmSmMISqT6HMHA</span></span>
+              </span>
             </span>
             <span class="cert-view" data-i18n-text="actions.viewCertificate">View certificate<svg class="icon-flip" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
           </button>
 
           <button class="cert-row reveal" type="button" data-gallery="mpiCertificate" aria-label="View Parallel Computing with MPI certificate" data-i18n-aria-label="certifications.mpiLabel" aria-haspopup="dialog" aria-controls="projectGalleryModal">
-            <span>
+            <span class="cert-main">
+              <span class="org-icon"><img src="images/logos/cu-boulder.png" width="90" height="87" alt="" loading="lazy"></span>
+              <span class="cert-text">
               <span class="cert-issuer">University of Colorado Boulder · Coursera</span>
               <span class="cert-title" role="heading" aria-level="3">Parallel Computing with MPI</span>
               <span class="cert-sub"><span data-i18n="certifications.mpiDate">Issued November 17, 2025</span><span class="cert-id">ID 93V8XG0UVO96</span></span>
+              </span>
             </span>
             <span class="cert-view" data-i18n-text="actions.viewCertificate">View certificate<svg class="icon-flip" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
           </button>
 
           <button class="cert-row reveal" type="button" data-gallery="dartCertificate" aria-label="View Getting Started with Flutter and Dart certificate" data-i18n-aria-label="certifications.dartLabel" aria-haspopup="dialog" aria-controls="projectGalleryModal">
-            <span>
+            <span class="cert-main">
+              <span class="org-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#F37143" d="M12.965 4.898c-.707 0-1.344.152-1.908.452a3.901 3.901 0 0 0-.891.642v-.937H7.488v14.047h2.657V14.1c.26.249.559.463.898.638.572.294 1.213.44 1.92.44.914 0 1.73-.224 2.453-.674 1.237-.77 2.328-2.27 2.328-4.453 0-2.206-1.09-3.704-2.328-4.477-.721-.45-1.537-.676-2.451-.676zM3.8 5.055 0 9.79l3.822 5.133H7.09L3.012 9.79l3.875-4.736Zm13.312 0 3.875 4.736-4.078 5.133h3.268L24 9.79l-3.8-4.736Zm-4.619 2.318c1.007 0 1.788.493 2.2 1.275.452.86.395 2.034 0 2.78-.221.419-.84 1.277-2.2 1.277-.49 0-.925-.11-1.299-.336a2.338 2.338 0 0 1-.879-.941c-.211-.403-.316-.869-.316-1.399s.105-.978.316-1.38c.393-.748 1.156-1.276 2.178-1.276z"/></svg></span>
+              <span class="cert-text">
               <span class="cert-issuer">Packt · Coursera</span>
               <span class="cert-title" role="heading" aria-level="3">Getting Started with Flutter &amp; Dart</span>
               <span class="cert-sub"><span data-i18n="certifications.dartDate">Issued October 1, 2025</span><span class="cert-id">ID AFO0IHGYEXR8</span></span>
+              </span>
             </span>
             <span class="cert-view" data-i18n-text="actions.viewCertificate">View certificate<svg class="icon-flip" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
           </button>
@@ -3535,15 +3706,19 @@
 
         <div class="lang-list reveal">
           <div class="lang">
+            <span class="lang-glyph lang-glyph-ar" aria-hidden="true">ع</span>
             <h3 data-i18n="languages.arabic">Arabic</h3>
             <p class="lang-level" data-i18n="languages.native">Native</p>
           </div>
           <button class="lang lang-button" type="button" data-gallery="ieltsCertificate" aria-label="View IELTS Academic test report, overall band 7.0" data-i18n-aria-label="languages.ieltsLabel" aria-haspopup="dialog" aria-controls="projectGalleryModal">
-            <span class="lang-name" role="heading" aria-level="3" data-i18n="languages.english">English</span>
-            <span class="lang-level" data-i18n="languages.ielts">IELTS Academic Band 7.0</span>
+            <span class="lang-glyph" aria-hidden="true">En</span>
+            <span class="lang-title"><span class="lang-name" role="heading" aria-level="3" data-i18n="languages.english">English</span><img class="ielts-mark" src="images/logos/ielts.png" width="343" height="98" alt="" loading="lazy"></span>
+            <span class="lang-level lang-level-full" data-i18n="languages.ielts">IELTS Academic Band 7.0</span>
+            <span class="lang-level lang-level-short" data-i18n="languages.ieltsShort">Band 7.0</span>
             <span class="cert-view lang-view" data-i18n-text="actions.viewReport">View report<svg class="icon-flip" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
           </button>
           <div class="lang">
+            <span class="lang-glyph" aria-hidden="true">Fr</span>
             <h3 data-i18n="languages.french">French</h3>
             <p class="lang-level" data-i18n="languages.beginner">Beginner</p>
           </div>
@@ -3743,7 +3918,7 @@
           'certifications.nvidiaLabel': 'View NVIDIA Fundamentals of Accelerated Computing with Modern CUDA C++ certificate', 'certifications.nvidiaDate': 'Issued December 17, 2025',
           'certifications.dartLabel': 'View Getting Started with Flutter and Dart certificate', 'certifications.dartDate': 'Issued October 1, 2025',
           'certifications.mpiLabel': 'View Parallel Computing with MPI certificate', 'certifications.mpiDate': 'Issued November 17, 2025',
-          'languages.label': 'Languages', 'languages.title': 'Communication', 'languages.arabic': 'Arabic', 'languages.native': 'Native', 'languages.english': 'English', 'languages.ielts': 'IELTS Academic Band 7.0', 'languages.ieltsLabel': 'View IELTS Academic test report, overall band 7.0', 'actions.viewReport': 'View report', 'gallery.languageCredential': 'Language certificate', 'gallery.ielts.title': 'IELTS Academic for UKVI · Overall band 7.0', 'gallery.ielts.subtitle': 'Test Report Form · Test date 30 October 2026', 'gallery.ielts.alt': 'IELTS Academic for UKVI Test Report Form for Ahmed Taha Ghodhbani: Listening 7.0, Reading 6.5, Writing 6.0, Speaking 7.5, overall band 7.0', 'languages.french': 'French', 'languages.beginner': 'Beginner',
+          'languages.label': 'Languages', 'languages.title': 'Communication', 'languages.arabic': 'Arabic', 'languages.native': 'Native', 'languages.english': 'English', 'languages.ielts': 'IELTS Academic Band 7.0', 'languages.ieltsShort': 'Band 7.0', 'languages.ieltsLabel': 'View IELTS Academic test report, overall band 7.0', 'actions.viewReport': 'View report', 'gallery.languageCredential': 'Language certificate', 'gallery.ielts.title': 'IELTS Academic for UKVI · Overall band 7.0', 'gallery.ielts.subtitle': 'Test Report Form · Test date 30 October 2026', 'gallery.ielts.alt': 'IELTS Academic for UKVI Test Report Form for Ahmed Taha Ghodhbani: Listening 7.0, Reading 6.5, Writing 6.0, Speaking 7.5, overall band 7.0', 'languages.french': 'French', 'languages.beginner': 'Beginner',
           'contact.title': 'Let’s build reliable software together.', 'contact.description': 'Open to software engineering and full-stack roles where I can work across the stack and keep learning from an experienced team.', 'contact.email': 'Email', 'contact.phone': 'Phone',
           'footer.copyright': '2026 Ahmed Taha Ghodhbani', 'footer.summary': 'Riffa, Bahrain | Software Engineer & Full-Stack Developer',
           'gallery.projectLinks': 'Project links', 'gallery.project': 'Project gallery', 'gallery.credential': 'Education credential', 'gallery.professional': 'Professional certificate',
@@ -3822,7 +3997,7 @@
           'certifications.nvidiaLabel': 'عرض شهادة NVIDIA في أساسيات الحوسبة المسرّعة باستخدام Modern CUDA C++', 'certifications.nvidiaDate': 'صدرت في 17 ديسمبر 2025',
           'certifications.dartLabel': 'عرض شهادة البدء باستخدام Flutter وDart', 'certifications.dartDate': 'صدرت في 1 أكتوبر 2025',
           'certifications.mpiLabel': 'عرض شهادة الحوسبة المتوازية باستخدام MPI', 'certifications.mpiDate': 'صدرت في 17 نوفمبر 2025',
-          'languages.label': 'اللغات', 'languages.title': 'التواصل', 'languages.arabic': 'العربية', 'languages.native': 'اللغة الأم', 'languages.english': 'الإنجليزية', 'languages.ielts': 'IELTS الأكاديمي: 7.0', 'languages.ieltsLabel': 'عرض تقرير نتيجة IELTS الأكاديمي، الدرجة الكلية 7.0', 'actions.viewReport': 'عرض التقرير', 'gallery.languageCredential': 'شهادة لغة', 'gallery.ielts.title': 'IELTS الأكاديمي لـ UKVI · الدرجة الكلية 7.0', 'gallery.ielts.subtitle': 'نموذج تقرير النتيجة · تاريخ الاختبار 30 أكتوبر 2026', 'gallery.ielts.alt': 'نموذج تقرير نتيجة IELTS الأكاديمي لـ UKVI لأحمد طه الغضباني: الاستماع 7.0، القراءة 6.5، الكتابة 6.0، المحادثة 7.5، الدرجة الكلية 7.0', 'languages.french': 'الفرنسية', 'languages.beginner': 'مبتدئ',
+          'languages.label': 'اللغات', 'languages.title': 'التواصل', 'languages.arabic': 'العربية', 'languages.native': 'اللغة الأم', 'languages.english': 'الإنجليزية', 'languages.ielts': 'IELTS الأكاديمي: 7.0', 'languages.ieltsShort': 'الدرجة 7.0', 'languages.ieltsLabel': 'عرض تقرير نتيجة IELTS الأكاديمي، الدرجة الكلية 7.0', 'actions.viewReport': 'عرض التقرير', 'gallery.languageCredential': 'شهادة لغة', 'gallery.ielts.title': 'IELTS الأكاديمي لـ UKVI · الدرجة الكلية 7.0', 'gallery.ielts.subtitle': 'نموذج تقرير النتيجة · تاريخ الاختبار 30 أكتوبر 2026', 'gallery.ielts.alt': 'نموذج تقرير نتيجة IELTS الأكاديمي لـ UKVI لأحمد طه الغضباني: الاستماع 7.0، القراءة 6.5، الكتابة 6.0، المحادثة 7.5، الدرجة الكلية 7.0', 'languages.french': 'الفرنسية', 'languages.beginner': 'مبتدئ',
           'contact.title': 'لنبنِ برمجيات موثوقة معاً.', 'contact.description': 'منفتح على فرص هندسة البرمجيات والتطوير المتكامل، حيث أعمل عبر كامل المنظومة وأواصل التعلم ضمن فريق ذي خبرة.', 'contact.email': 'البريد الإلكتروني', 'contact.phone': 'الهاتف',
           'footer.copyright': '2026 أحمد طه الغضباني', 'footer.summary': 'الرفاع، البحرين | مهندس برمجيات ومطوّر متكامل',
           'gallery.projectLinks': 'روابط المشروع', 'gallery.project': 'معرض المشروع', 'gallery.credential': 'وثيقة تعليمية', 'gallery.professional': 'شهادة مهنية',
@@ -4268,10 +4443,31 @@
       };
 
       applyTheme(activeThemePreference);
+      // A short blur-and-fade while the text and direction swap.
+      const switchLanguage = (language) => {
+        if (language === activeLanguage) return;
+        const swap = () => applyLanguage(language, true);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          swap();
+          return;
+        }
+        if (document.startViewTransition) {
+          const root = document.documentElement;
+          root.classList.add('lang-transition');
+          document.startViewTransition(swap).finished.finally(() => root.classList.remove('lang-transition'));
+          return;
+        }
+        swap();
+        document.querySelector('main')?.animate(
+          [{ opacity: 0, filter: 'blur(4px)', transform: 'translateY(6px)' }, { opacity: 1, filter: 'blur(0)', transform: 'none' }],
+          { duration: 340, easing: 'cubic-bezier(0.2, 0.7, 0.1, 1)' }
+        );
+      };
+
       applyLanguage(activeLanguage);
 
       languageToggle.addEventListener('click', () => {
-        applyLanguage(activeLanguage === 'en' ? 'ar' : 'en', true);
+        switchLanguage(activeLanguage === 'en' ? 'ar' : 'en');
       });
 
       themeToggle.addEventListener('click', () => {
@@ -4661,7 +4857,7 @@
 
       quickBody.querySelectorAll('[data-set-lang]').forEach(button => {
         button.addEventListener('click', () => {
-          applyLanguage(button.dataset.setLang, true);
+          switchLanguage(button.dataset.setLang);
           syncLanguageChip();
           syncSheetControls();
           setQuickHeading();
