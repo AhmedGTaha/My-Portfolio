@@ -53,6 +53,7 @@ You can also open `index.html` directly, but a local server more closely matches
 ```text
 .
 ├── index.html          # Page content, styles, and interactions
+├── DESIGN.md           # Design choices and rules for future changes (read first)
 ├── site.webmanifest    # Installable web app metadata
 └── images/
     ├── branding/       # Icons and favicons
