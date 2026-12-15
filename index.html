@@ -1282,7 +1282,34 @@
       border-inline-start: 1px solid var(--line);
     }
 
-    .lang h3 {
+    .lang-button {
+      display: block;
+      width: 100%;
+      color: inherit;
+      background: transparent;
+      border-block: 0;
+      border-inline-end: 0;
+      font: inherit;
+      text-align: start;
+      cursor: pointer;
+    }
+
+    .lang-name,
+    .lang-button .lang-level { display: block; }
+
+    .lang-view { margin-top: 10px; }
+
+    .lang-button:hover .lang-name {
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 5px;
+    }
+
+    .lang-button:hover .lang-view { color: var(--accent); }
+
+    .lang h3,
+    .lang-name {
       color: var(--ink);
       font-size: 1.3rem;
       font-weight: 600;
@@ -2153,7 +2180,14 @@
 
       .lang:first-child { border-top: 0; }
 
-      .lang h3 { font-size: 0.98rem; }
+      .lang h3,
+      .lang-name { font-size: 0.98rem; }
+
+      .lang-button.lang { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; }
+
+      .lang-view { margin: 0; gap: 0; font-size: 0; }
+
+      .lang-view svg { width: 16px; height: 16px; }
 
       .lang-level {
         margin: 0;
@@ -3147,10 +3181,11 @@
             <h3 data-i18n="languages.arabic">Arabic</h3>
             <p class="lang-level" data-i18n="languages.native">Native</p>
           </div>
-          <div class="lang">
-            <h3 data-i18n="languages.english">English</h3>
-            <p class="lang-level" data-i18n="languages.ielts">IELTS Academic Band 7.0</p>
-          </div>
+          <button class="lang lang-button" type="button" data-gallery="ieltsCertificate" aria-label="View IELTS Academic test report, overall band 7.0" data-i18n-aria-label="languages.ieltsLabel" aria-haspopup="dialog" aria-controls="projectGalleryModal">
+            <span class="lang-name" role="heading" aria-level="3" data-i18n="languages.english">English</span>
+            <span class="lang-level" data-i18n="languages.ielts">IELTS Academic Band 7.0</span>
+            <span class="cert-view lang-view" data-i18n-text="actions.viewReport">View report<svg class="icon-flip" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg></span>
+          </button>
           <div class="lang">
             <h3 data-i18n="languages.french">French</h3>
             <p class="lang-level" data-i18n="languages.beginner">Beginner</p>
@@ -3349,7 +3384,7 @@
           'certifications.nvidiaLabel': 'View NVIDIA Fundamentals of Accelerated Computing with Modern CUDA C++ certificate', 'certifications.nvidiaDate': 'Issued December 17, 2025',
           'certifications.dartLabel': 'View Getting Started with Flutter and Dart certificate', 'certifications.dartDate': 'Issued October 1, 2025',
           'certifications.mpiLabel': 'View Parallel Computing with MPI certificate', 'certifications.mpiDate': 'Issued November 17, 2025',
-          'languages.label': 'Languages', 'languages.title': 'Communication', 'languages.arabic': 'Arabic', 'languages.native': 'Native', 'languages.english': 'English', 'languages.ielts': 'IELTS Academic Band 7.0', 'languages.french': 'French', 'languages.beginner': 'Beginner',
+          'languages.label': 'Languages', 'languages.title': 'Communication', 'languages.arabic': 'Arabic', 'languages.native': 'Native', 'languages.english': 'English', 'languages.ielts': 'IELTS Academic Band 7.0', 'languages.ieltsLabel': 'View IELTS Academic test report, overall band 7.0', 'actions.viewReport': 'View report', 'gallery.languageCredential': 'Language certificate', 'gallery.ielts.title': 'IELTS Academic for UKVI · Overall band 7.0', 'gallery.ielts.subtitle': 'Test Report Form · Test date 30 October 2026', 'gallery.ielts.alt': 'IELTS Academic for UKVI Test Report Form for Ahmed Taha Ghodhbani: Listening 7.0, Reading 6.5, Writing 6.0, Speaking 7.5, overall band 7.0', 'languages.french': 'French', 'languages.beginner': 'Beginner',
           'contact.title': 'Let’s build reliable software together.', 'contact.description': 'Open to software engineering and full-stack roles where I can work across the stack and keep learning from an experienced team.', 'contact.email': 'Email', 'contact.phone': 'Phone',
           'footer.copyright': '2026 Ahmed Taha Ghodhbani', 'footer.summary': 'Riffa, Bahrain | Software Engineer & Full-Stack Developer',
           'gallery.projectLinks': 'Project links', 'gallery.project': 'Project gallery', 'gallery.credential': 'Education credential', 'gallery.professional': 'Professional certificate',
@@ -3428,7 +3463,7 @@
           'certifications.nvidiaLabel': 'عرض شهادة NVIDIA في أساسيات الحوسبة المسرّعة باستخدام Modern CUDA C++', 'certifications.nvidiaDate': 'صدرت في 17 ديسمبر 2025',
           'certifications.dartLabel': 'عرض شهادة البدء باستخدام Flutter وDart', 'certifications.dartDate': 'صدرت في 1 أكتوبر 2025',
           'certifications.mpiLabel': 'عرض شهادة الحوسبة المتوازية باستخدام MPI', 'certifications.mpiDate': 'صدرت في 17 نوفمبر 2025',
-          'languages.label': 'اللغات', 'languages.title': 'التواصل', 'languages.arabic': 'العربية', 'languages.native': 'اللغة الأم', 'languages.english': 'الإنجليزية', 'languages.ielts': 'IELTS الأكاديمي: 7.0', 'languages.french': 'الفرنسية', 'languages.beginner': 'مبتدئ',
+          'languages.label': 'اللغات', 'languages.title': 'التواصل', 'languages.arabic': 'العربية', 'languages.native': 'اللغة الأم', 'languages.english': 'الإنجليزية', 'languages.ielts': 'IELTS الأكاديمي: 7.0', 'languages.ieltsLabel': 'عرض تقرير نتيجة IELTS الأكاديمي، الدرجة الكلية 7.0', 'actions.viewReport': 'عرض التقرير', 'gallery.languageCredential': 'شهادة لغة', 'gallery.ielts.title': 'IELTS الأكاديمي لـ UKVI · الدرجة الكلية 7.0', 'gallery.ielts.subtitle': 'نموذج تقرير النتيجة · تاريخ الاختبار 30 أكتوبر 2026', 'gallery.ielts.alt': 'نموذج تقرير نتيجة IELTS الأكاديمي لـ UKVI لأحمد طه الغضباني: الاستماع 7.0، القراءة 6.5، الكتابة 6.0، المحادثة 7.5، الدرجة الكلية 7.0', 'languages.french': 'الفرنسية', 'languages.beginner': 'مبتدئ',
           'contact.title': 'لنبنِ برمجيات موثوقة معاً.', 'contact.description': 'منفتح على فرص هندسة البرمجيات والتطوير المتكامل، حيث أعمل عبر كامل المنظومة وأواصل التعلم ضمن فريق ذي خبرة.', 'contact.email': 'البريد الإلكتروني', 'contact.phone': 'الهاتف',
           'footer.copyright': '2026 أحمد طه الغضباني', 'footer.summary': 'الرفاع، البحرين | مهندس برمجيات ومطوّر متكامل',
           'gallery.projectLinks': 'روابط المشروع', 'gallery.project': 'معرض المشروع', 'gallery.credential': 'وثيقة تعليمية', 'gallery.professional': 'شهادة مهنية',
@@ -3559,6 +3594,13 @@
           eyebrowKey: 'gallery.professional', titleKey: 'gallery.dart.title', subtitleKey: 'gallery.dart.subtitle',
           images: [
             { src: 'images/education-credentials/dart.jpg', altKey: 'gallery.dart.alt' }
+          ]
+        },
+        ieltsCertificate: {
+          type: 'credential',
+          eyebrowKey: 'gallery.languageCredential', titleKey: 'gallery.ielts.title', subtitleKey: 'gallery.ielts.subtitle',
+          images: [
+            { src: 'images/education-credentials/ielts.jpg', altKey: 'gallery.ielts.alt' }
           ]
         },
         mpiCertificate: {
