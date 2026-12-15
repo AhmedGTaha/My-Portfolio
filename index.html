@@ -659,7 +659,7 @@
     }
 
     /* Once a card is open, its neighbour keeps its own height. */
-    .cards-grid:has(.is-open) { align-items: start; }
+    .cards-grid:has(.is-open, .is-closing) { align-items: start; }
 
     .card {
       display: flex;
@@ -4806,6 +4806,21 @@
       const setCardOpen = (card, open) => {
         const toggle = card.querySelector('.expand-toggle');
         const label = toggle.querySelector('[data-i18n]');
+        const region = card.querySelector('.expand');
+        clearTimeout(card.closingTimer);
+        if (open) {
+          card.classList.remove('is-closing');
+        } else if (card.classList.contains('is-open')) {
+          // Neighbours keep their own height until the collapse animation ends.
+          card.classList.add('is-closing');
+          const done = () => card.classList.remove('is-closing');
+          region.addEventListener('transitionend', function onEnd(event) {
+            if (event.target !== region) return;
+            region.removeEventListener('transitionend', onEnd);
+            done();
+          });
+          card.closingTimer = setTimeout(done, 700);
+        }
         card.classList.toggle('is-open', open);
         toggle.setAttribute('aria-expanded', String(open));
         card.querySelector('.expand').inert = !open;
